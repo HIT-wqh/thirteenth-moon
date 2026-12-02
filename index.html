@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sakura">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>第十三月（The Thirteenth Moon）— AI 互动叙事与剧本创作平台官方网站</title>
+  <meta
+    name="description"
+    content="第十三月（The Thirteenth Moon）官方产品介绍页：沉浸式 AI 互动叙事、80万上下文长记忆引擎、AI 创作工坊、多角色语音朗读及透明虚拟额度充值方案。"
+  />
+  <meta name="theme-color" content="#FCF8FA" />
+  <style>
+    /* ==========================================================================
+       第十三月（The Thirteenth Moon）官方网站单文件样式表
+       - 零外部字体、零第三方 CDN，国内网络及手机流量秒开
+       - 内置「暮樱月影（浅色）」与「玄夜冷月（深色）」品牌双主题
+       ========================================================================== */
+
+    :root,
+    :root[data-theme="sakura"] {
+      color-scheme: light;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+
+      --bg-page: #FCF8FA;
+      --bg-section-alt: #F7F1F6;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F5EEF4;
+      --bg-glass: rgba(252, 248, 250, 0.86);
+      --bg-hero-glow:
+        radial-gradient(ellipse 72% 420px at 14% 0%, rgba(242, 182, 210, 0.34) 0%, rgba(242, 182, 210, 0) 72%),
+        radial-gradient(ellipse 68% 420px at 88% 4%, rgba(206, 188, 236, 0.30) 0%, rgba(206, 188, 236, 0) 74%),
+        linear-gradient(180deg, rgba(249, 233, 242, 0.62) 0%, rgba(252, 248, 250, 0) 480px);
+
+      --brand-primary: #B03E63;
+      --brand-primary-hover: #942F50;
+      --brand-primary-rgb: 176, 62, 99;
+      --brand-on-primary: #FFFFFF;
+      --brand-decor: #DE638A;
+      --brand-secondary: #7F6399;
+      --brand-tint: #FAF0F4;
+      --brand-tint-strong: #F6E2EC;
+
+      --gold-accent: #C78028;
+      --gold-tint: #FFF6E6;
+      --success: #2F7D4E;
+      --success-tint: #ECF8F1;
+
+      --text-ink: #3A192B;
+      --text-primary: #221D29;
+      --text-secondary: #5D5668;
+      --text-muted: #7A7284;
+
+      --border-hairline: rgba(98, 70, 96, 0.10);
+      --border-card: rgba(126, 94, 124, 0.16);
+      --border-highlight: rgba(176, 62, 99, 0.42);
+
+      --shadow-sm: 0 2px 8px rgba(56, 28, 54, 0.04);
+      --shadow-card: 0 2px 4px rgba(42, 22, 40, 0.03), 0 12px 28px -10px rgba(56, 28, 54, 0.08);
+      --shadow-highlight: 0 6px 24px -6px rgba(176, 62, 99, 0.22);
+      --shadow-phone: 0 22px 48px -16px rgba(52, 24, 48, 0.22), 0 4px 12px rgba(42, 20, 40, 0.08);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root[data-theme="noir"] {
+      color-scheme: dark;
+      --bg-page: #090D18;
+      --bg-section-alt: #0D1322;
+      --bg-surface: #12192B;
+      --bg-surface-soft: #182238;
+      --bg-glass: rgba(9, 13, 24, 0.86);
+      --bg-hero-glow:
+        radial-gradient(ellipse 70% 420px at 80% 0%, rgba(148, 130, 201, 0.18) 0%, rgba(148, 130, 201, 0) 72%),
+        radial-gradient(ellipse 60% 360px at 18% 6%, rgba(216, 189, 130, 0.10) 0%, rgba(216, 189, 130, 0) 70%),
+        linear-gradient(180deg, #10182C 0%, #090D18 460px);
+
+      --brand-primary: #E4EAF5;
+      --brand-primary-hover: #FFFFFF;
+      --brand-primary-rgb: 216, 189, 130;
+      --brand-on-primary: #0B1120;
+      --brand-decor: #D8BD82;
+      --brand-secondary: #9A88CF;
+      --brand-tint: rgba(216, 189, 130, 0.12);
+      --brand-tint-strong: rgba(216, 189, 130, 0.20);
+
+      --gold-accent: #E2C584;
+      --gold-tint: rgba(216, 189, 130, 0.14);
+      --success: #5FB387;
+      --success-tint: rgba(95, 179, 135, 0.14);
+
+      --text-ink: #F1F5FC;
+      --text-primary: #E6ECF6;
+      --text-secondary: #9FAAC2;
+      --text-muted: #7684A0;
+
+      --border-hairline: rgba(196, 212, 242, 0.09);
+      --border-card: rgba(196, 212, 242, 0.14);
+      --border-highlight: rgba(216, 189, 130, 0.48);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.36);
+      --shadow-highlight: 0 8px 28px -6px rgba(216, 189, 130, 0.18);
+      --shadow-phone: 0 24px 52px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.24s var(--ease), color 0.24s var(--ease);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= 顶部吸顶导航 ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(var(--brand-primary-rgb), 0.14), rgba(127, 99, 153, 0.14));
+      border: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-ink);
+    }
+
+    .brand-en {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .site-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover {
+      color: var(--text-ink);
+      background: var(--bg-surface-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .theme-toggle:hover {
+      color: var(--text-ink);
+      border-color: var(--border-highlight);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 16px;
+      font-size: 13.5px;
+    }
+
+    .btn-lg {
+      height: 48px;
+      padding: 0 26px;
+      font-size: 15.5px;
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      box-shadow: 0 8px 20px -6px rgba(var(--brand-primary-rgb), 0.42);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-ink);
+      border-color: var(--border-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-highlight);
+      background: var(--brand-tint);
+      transform: translateY(-1px);
+    }
+
+    /* 手机端快捷锚点条 */
+    .mobile-subnav {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .mobile-subnav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-subnav-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      width: max-content;
+    }
+
+    .mobile-subnav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-soft);
+      white-space: nowrap;
+    }
+
+    /* ================= 板块 1：Hero 首屏 ================= */
+    .hero-section {
+      position: relative;
+      background: var(--bg-hero-glow);
+      padding: 72px 0 64px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-grid > * {
+      min-width: 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--brand-decor);
+      box-shadow: 0 0 0 4px var(--brand-tint);
+    }
+
+    .hero-title {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.6vw, 50px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      color: var(--text-ink);
+    }
+
+    .hero-title .accent {
+      color: var(--brand-primary);
+    }
+
+    :root[data-theme="noir"] .hero-title .accent {
+      color: var(--brand-decor);
+    }
+
+    .hero-slogan {
+      margin: 0 0 16px;
+      font-size: clamp(17px, 2vw, 20px);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .hero-desc {
+      margin: 0 0 30px;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 580px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .hero-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-meta-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* 首屏右侧品牌视觉展示卡 */
+    .hero-showcase {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .showcase-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow-phone);
+      position: relative;
+    }
+
+    .showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .showcase-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .showcase-moon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--brand-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .showcase-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .showcase-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .showcase-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--success-tint);
+      color: var(--success);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .showcase-dialogue {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .bubble {
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .bubble-ai {
+      background: var(--bg-surface-soft);
+      color: var(--text-primary);
+      border-bottom-left-radius: 5px;
+    }
+
+    .bubble-user {
+      background: var(--brand-tint);
+      color: var(--text-ink);
+      border: 1px solid var(--border-card);
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+      max-width: 88%;
+    }
+
+    .bubble-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-hairline);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .showcase-wallet {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .wallet-chip {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .wallet-chip-num {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-ink);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wallet-chip-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* ================= 通用 Section 规范 ================= */
+    .section {
+      padding: 76px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-alt {
+      background: var(--bg-section-alt);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    :root[data-theme="noir"] .section-eyebrow {
+      color: var(--brand-decor);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 700;
+      color: var(--text-ink);
+      line-height: 1.3;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* ================= 板块 2：核心功能卡片 ================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-highlight);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    :root[data-theme="noir"] .feature-icon {
+      color: var(--brand-decor);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .feature-card p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-surface-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ================= 板块 3：产品界面预览与使用流程 ================= */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+
+    .preview-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--bg-surface-soft) 0%, var(--brand-tint) 100%);
+      border: 1px solid var(--border-card);
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 未放置本地 PNG 时自动展示的清爽矢量界面预览层，放入对应路径图片后会被图片完全覆盖 */
+    .phone-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mock-pill {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      color: var(--brand-primary);
+      border: 1px solid var(--border-hairline);
+      font-size: 10.5px;
+    }
+
+    :root[data-theme="noir"] .mock-pill {
+      color: var(--brand-decor);
+    }
+
+    .mock-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: auto 0;
+    }
+
+    .mock-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 13px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mock-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-ink);
+      margin-bottom: 4px;
+    }
+
+    .mock-panel-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .mock-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mock-mini {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 11.5px;
+      color: var(--text-ink);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .mock-mini span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mock-footer-bar {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .preview-caption h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .preview-caption p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* 3 步使用说明 */
+    .steps-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .steps-heading {
+      text-align: center;
+      margin: 0 0 28px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .step-item {
+      position: relative;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-item h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ================= 板块 4：收费方案与充值档位 ================= */
+    .currency-explain {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .currency-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .currency-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg-surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .currency-box h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-ink);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rate-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+    }
+
+    :root[data-theme="noir"] .rate-pill {
+      color: var(--brand-decor);
+    }
+
+    .currency-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .pricing-subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pricing-subhead h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .pricing-subhead span {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .tier-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .tier-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-highlight);
+    }
+
+    .tier-card.featured {
+      border-color: var(--border-highlight);
+      box-shadow: var(--shadow-highlight);
+      background: linear-gradient(180deg, var(--brand-tint) 0%, var(--bg-surface) 44%);
+    }
+
+    .tier-card.wide {
+      grid-column: span 2;
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tier-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tier-card.featured .tier-amount-row,
+    .tier-card.wide .tier-amount-row {
+      padding-right: 60px;
+    }
+
+    .tier-amount {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .tier-bonus {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-tint);
+      color: var(--gold-accent);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .tier-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .tier-price {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    :root[data-theme="noir"] .tier-price {
+      color: var(--brand-decor);
+    }
+
+    .tier-price small {
+      font-size: 14px;
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .tier-unit {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 站内兑换明细面板（月下会员 & 直购永久引力） */
+    .exchange-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .exchange-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .exchange-header h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .segmented-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-hairline);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      transition: all 0.2s var(--ease);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .exchange-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .exchange-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sku-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sku-card.highlight {
+      border-color: var(--border-highlight);
+    }
+
+    .sku-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sku-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .sku-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+    }
+
+    :root[data-theme="noir"] .sku-chip {
+      color: var(--brand-decor);
+    }
+
+    .sku-benefits {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sku-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sku-cost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-ink);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rules-banner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rule-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .rule-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text-ink);
+      margin-bottom: 5px;
+    }
+
+    .rule-item p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ================= 板块 5：FAQ 与售后联系 ================= */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 18px 20px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-ink);
+      line-height: 1.5;
+    }
+
+    .faq-arrow {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: transform 0.22s var(--ease);
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+    }
+
+    :root[data-theme="noir"] .faq-item.open .faq-arrow {
+      color: var(--brand-decor);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .support-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 90px;
+    }
+
+    .support-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .support-card > p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .contact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-row {
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .contact-value {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-ink);
+      word-break: break-all;
+    }
+
+    .contact-email-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-email-line a {
+      color: var(--brand-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    :root[data-theme="noir"] .contact-email-line a {
+      color: var(--brand-decor);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border-card);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      transition: all 0.18s var(--ease);
+    }
+
+    .copy-btn:hover {
+      border-color: var(--border-highlight);
+      color: var(--text-ink);
+    }
+
+    .support-tip {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--brand-tint);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ================= 页脚 Footer ================= */
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-hairline);
+      padding: 36px 0 42px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-brand strong {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--text-ink);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-brand span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer-link-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--text-secondary);
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--text-ink);
+    }
+
+    .footer-copy {
+      width: 100%;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ================= 页内条款与隐私浮层（防外链 404） ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(15, 10, 20, 0.54);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 82vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      box-shadow: var(--shadow-phone);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-card);
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 20px 22px 24px;
+      overflow-y: auto;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .modal-body h4 {
+      margin: 16px 0 6px;
+      font-size: 15px;
+      color: var(--text-ink);
+    }
+
+    .modal-body h4:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body p {
+      margin: 0 0 10px;
+    }
+
+    /* ================= 响应式适配 ================= */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-showcase {
+        justify-content: flex-start;
+      }
+
+      .showcase-card {
+        max-width: 480px;
+      }
+
+      .tiers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tier-card.wide {
+        grid-column: span 2;
+      }
+
+      .exchange-grid-4,
+      .rules-banner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .support-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-nav {
+        display: none;
+      }
+
+      .mobile-subnav {
+        display: block;
+      }
+
+      .header-inner {
+        height: 58px;
+      }
+
+      .brand-en {
+        display: none;
+      }
+
+      .hero-section {
+        padding: 40px 0 46px;
+      }
+
+      .section {
+        padding: 54px 0;
+        scroll-margin-top: 102px;
+      }
+
+      .section-header {
+        margin-bottom: 32px;
+      }
+
+      .features-grid,
+      .preview-grid,
+      .steps-grid,
+      .currency-explain,
+      .exchange-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-meta-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .hero-meta-val {
+        font-size: 15.5px;
+      }
+
+      .steps-wrapper,
+      .exchange-panel,
+      .support-card {
+        padding: 22px 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .tiers-grid,
+      .exchange-grid-4,
+      .rules-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .tier-card.wide {
+        grid-column: span 1;
+      }
+
+      .header-actions .btn-sm {
+        display: none;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-cta-group .btn-lg {
+        width: 100%;
+      }
+
+      .showcase-wallet {
+        grid-template-columns: 1fr;
+      }
+
+      .segmented-tabs {
+        width: 100%;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 7px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= 顶部导航栏 ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="第十三月首页">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M15.6 4.2A7.8 7.8 0 1 0 19.8 16.4A6.4 6.4 0 1 1 15.6 4.2Z"
+              fill="currentColor"
+              style="color: var(--brand-primary);"
+            />
+            <path
+              d="M17.5 4.8L18.2 7L20.4 7.7L18.2 8.4L17.5 10.6L16.8 8.4L14.6 7.7L16.8 7Z"
+              fill="currentColor"
+              style="color: var(--brand-decor);"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">第十三月</span>
+          <span class="brand-en">The Thirteenth Moon</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#features">核心功能</a>
+        <a href="#preview">界面与流程</a>
+        <a href="#pricing">收费方案</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">售后联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="theme-toggle"
+          aria-label="切换浅色与深色主题"
+        >
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">玄夜模式</span>
+        </button>
+        <a href="#pricing" class="btn btn-primary btn-sm">了解套餐</a>
+      </div>
+    </div>
+
+    <div class="mobile-subnav" aria-label="快捷导航">
+      <div class="mobile-subnav-inner">
+        <a href="#features">核心功能</a>
+        <a href="#preview">界面与流程</a>
+        <a href="#pricing">收费方案</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">售后联系</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= 板块 1：Hero 首屏 ================= -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>AI 互动叙事与剧本世界观创作平台 · 面向 16 周岁及以上用户</span>
+          </div>
+
+          <h1 class="hero-title">
+            第十三月<br />
+            <span class="accent">让每一段故事长久延续</span>
+          </h1>
+
+          <p class="hero-slogan">
+            集沉浸式 AI 剧情对话、长上下文记忆引擎、创作工坊与多角色自然语音于一体的数字创作空间。
+          </p>
+
+          <p class="hero-desc">
+            「第十三月（The Thirteenth Moon）」为故事创作者与互动阅读爱好者提供稳定流畅的 AI 叙事体验。支持 iOS、Android 移动端与网页端云端同步，您可自由编织原创世界观与角色剧本，并在应用内按需充值虚拟额度「月饼」，兑换永久算力「引力」或月下会员服务。
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#pricing" class="btn btn-primary btn-lg">查看充值套餐与计费</a>
+            <a href="#preview" class="btn btn-secondary btn-lg">浏览产品界面与流程</a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div class="hero-meta-item">
+              <span class="hero-meta-val">80 万 Tokens</span>
+              <span class="hero-meta-label">超长剧情上下文支持</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-val">25 款声线</span>
+              <span class="hero-meta-label">多角色纯净台词朗读</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-val">支付即到账</span>
+              <span class="hero-meta-label">虚拟额度可长期累加</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 首屏右侧产品能力概览视觉卡 -->
+        <div class="hero-showcase">
+          <div class="showcase-card" aria-label="第十三月功能与额度概览示意">
+            <div class="showcase-top">
+              <div class="showcase-title-group">
+                <div class="showcase-moon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M15.4 3.8A8.2 8.2 0 1 0 20.2 16.4A6.7 6.7 0 1 1 15.4 3.8Z"
+                      fill="currentColor"
+                      style="color: var(--brand-primary);"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div class="showcase-name">剧场模式 · 长记忆互动</div>
+                  <div class="showcase-sub">暮樱月影 / 玄夜冷月 双美学主题</div>
+                </div>
+              </div>
+              <span class="showcase-pill">云端实时同步</span>
+            </div>
+
+            <div class="showcase-dialogue">
+              <div class="bubble bubble-ai">
+                阁楼窗外的细雨刚停，旧书案上那枚刻着月相的铜铃微微轻响。翻开上次留下的书签，故事从约定的那一页继续展开。
+                <div class="bubble-meta">
+                  <span>已关联设定书库 · 剧情编年史生效中</span>
+                  <span>多角色语音可用</span>
+                </div>
+              </div>
+              <div class="bubble bubble-user">
+                推开木门走近书案，查看信笺背面留下的那句提示。
+              </div>
+            </div>
+
+            <div class="showcase-wallet">
+              <div class="wallet-chip">
+                <!-- 内联手绘月饼 SVG -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="heroMcCrust" cx="38%" cy="32%" r="68%">
+                      <stop offset="0%" stop-color="#FFE9A8" />
+                      <stop offset="52%" stop-color="#ECAA47" />
+                      <stop offset="100%" stop-color="#B86B1F" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M12 1.8 C13.5 1.8 14.6 2.8 15.6 3.2 C16.6 3.6 18.1 3.3 19.2 4.4 C20.3 5.5 20.0 7.0 20.4 8.0 C20.8 9.0 21.8 10.1 21.8 11.6 C21.8 13.1 20.8 14.2 20.4 15.2 C20.0 16.2 20.3 17.7 19.2 18.8 C18.1 19.9 16.6 19.6 15.6 20.0 C14.6 20.4 13.5 21.4 12 21.4 C10.5 21.4 9.4 20.4 8.4 20.0 C7.4 19.6 5.9 19.9 4.8 18.8 C3.7 17.7 4.0 16.2 3.6 15.2 C3.2 14.2 2.2 13.1 2.2 11.6 C2.2 10.1 3.2 9.0 3.6 8.0 C4.0 7.0 3.7 5.5 4.8 4.4 C5.9 3.3 7.4 3.6 8.4 3.2 C9.4 2.8 10.5 1.8 12 1.8 Z"
+                    fill="url(#heroMcCrust)"
+                  />
+                  <circle cx="12" cy="11.6" r="6.1" stroke="#7D410D" stroke-opacity="0.45" stroke-width="0.9" />
+                  <path d="M13.5 8.5 A3.3 3.3 0 1 0 13.5 14.7 A2.55 2.55 0 1 1 13.5 8.5 Z" fill="#FFF6D6" />
+                </svg>
+                <div>
+                  <div class="wallet-chip-num">¥1 = 10 月饼</div>
+                  <div class="wallet-chip-label">站内虚拟充值代币</div>
+                </div>
+              </div>
+
+              <div class="wallet-chip">
+                <!-- 内联手绘引力 SVG -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="heroGravCore" cx="38%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#FFF4FA" />
+                      <stop offset="52%" stop-color="#EB77A6" />
+                      <stop offset="100%" stop-color="#8B5CF6" />
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="12" cy="12" rx="9.4" ry="4" transform="rotate(-30 12 12)" stroke="#C6669E" stroke-width="1.3" />
+                  <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(32 12 12)" stroke="#9B72CF" stroke-width="1" stroke-opacity="0.65" />
+                  <circle cx="12" cy="12" r="4.2" fill="url(#heroGravCore)" />
+                </svg>
+                <div>
+                  <div class="wallet-chip-num">1:1,000 引力</div>
+                  <div class="wallet-chip-label">云端推理与语音算力</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 板块 2：核心功能介绍 ================= -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">核心功能与价值</div>
+          <h2 class="section-title">围绕长篇互动叙事打磨的完整创作体验</h2>
+          <p class="section-subtitle">
+            从世界观构思、长文设定管理到多角色有声演绎，第十三月用稳定的记忆架构与简洁优雅的阅读界面，陪伴每一位创作者把灵感写成长篇。
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- 功能卡片 1 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <path d="M9 7h6" />
+                <path d="M9 11h6" />
+              </svg>
+            </div>
+            <h3>长程记忆与稳定叙事引擎</h3>
+            <p>
+              支持高达 80 万 Tokens 长上下文对话，结合分章编年史归档、结构化事实账本与混合语义检索，长篇续写始终牢记角色设定、关键伏笔与约定细节；支持重说与换写法多版本分支回看，创作节奏由您掌控。
+            </p>
+            <div class="feature-tags">
+              <span class="tag">80 万长上下文</span>
+              <span class="tag">分章编年史</span>
+              <span class="tag">多分支版本回看</span>
+            </div>
+          </article>
+
+          <!-- 功能卡片 2 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+                <path d="M15 5l3 3" />
+              </svg>
+            </div>
+            <h3>AI 创作工坊与多格式无损导入</h3>
+            <p>
+              内置一页式创作工坊，支持 .txt、.md、.pdf、.docx、.zip 等主流文稿无损解析导入。系统可通读全文自动划分章节卡片，支持局部手改锁定、实时试戏调教与精装封面裁切，轻松整理您的专属设定书库。
+            </p>
+            <div class="feature-tags">
+              <span class="tag">多格式文档解析</span>
+              <span class="tag">智能分章卡片</span>
+              <span class="tag">历史对话无损迁移</span>
+            </div>
+          </article>
+
+          <!-- 功能卡片 3 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a7 7 0 0 0 0 14 9 9 0 0 1 0-14Z" />
+                <path d="M12 3v18" />
+              </svg>
+            </div>
+            <h3>双美学主题与个性化排版美化</h3>
+            <p>
+              内置「暮樱月影」温润浅色与「玄夜冷月」静谧深色两套东方美学主题，配备角色、世界观与主题美化三层书库；支持自定义阅读字体、聊天壁纸遮罩与灵活排版美化切换，兼顾舒适阅读与细腻质感。
+            </p>
+            <div class="feature-tags">
+              <span class="tag">暮樱 / 玄夜双主题</span>
+              <span class="tag">四态排版美化</span>
+              <span class="tag">自定义阅读字体</span>
+            </div>
+          </article>
+
+          <!-- 功能卡片 4 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+            </div>
+            <h3>多角色自然语音与作品市集社区</h3>
+            <p>
+              提供 20 款男声与 5 款女声自然语音合成，按角色智能匹配声线并自动过滤格式代码纯净朗读台词。内置创作者作品市集与同好交流广场，支持一键分享原创世界观、剧本设定与美化样式。
+            </p>
+            <div class="feature-tags">
+              <span class="tag">25 款自然音色</span>
+              <span class="tag">纯台词智能播报</span>
+              <span class="tag">作品市集与广场</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 板块 3：产品界面预览与使用流程 ================= -->
+    <section id="preview" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">产品界面与使用流程</div>
+          <h2 class="section-title">直观清晰的应用界面，三步开启云端创作</h2>
+          <p class="section-subtitle">
+            下方展示第十三月核心功能界面与完整操作路径。无需繁琐配置，注册登录后即可在手机或网页端开始叙事与创作。
+          </p>
+        </div>
+
+        <!-- 产品真实界面展示 -->
+        <div class="preview-grid">
+          <!-- 预览图 1：剧场模式与私人设定书库 -->
+          <figure class="preview-card" style="margin: 0;">
+            <div class="phone-frame">
+              <img
+                src="./images/preview-hall.jpg"
+                alt="第十三月剧场模式与私人设定书库界面展示"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="phone-fallback" aria-hidden="true">
+                <div class="mock-bar">
+                  <span>第十三月</span>
+                  <span class="mock-pill">玩法大厅</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-panel">
+                    <div class="mock-panel-title">经典自由对话</div>
+                    <div class="mock-panel-desc">随时开启长篇剧情，支持文档挂载与分支回看</div>
+                  </div>
+                  <div class="mock-panel">
+                    <div class="mock-panel-title">剧场模式 · 私人书库</div>
+                    <div class="mock-panel-desc">自由组合世界观、角色设定与主题美化样式</div>
+                  </div>
+                  <div class="mock-rows">
+                    <div class="mock-mini">创作工坊<span>AI 辅助分章</span></div>
+                    <div class="mock-mini">作品市集<span>原创设定书架</span></div>
+                  </div>
+                </div>
+                <div class="mock-footer-bar">
+                  <span>大厅</span>
+                  <span>市集</span>
+                  <span>广场</span>
+                  <span>我的</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="preview-caption">
+              <h3>剧场模式与私人设定书库</h3>
+              <p>清晰分类管理角色人设与世界观书架，一键进入正在连载的故事章节。</p>
+            </figcaption>
+          </figure>
+
+          <!-- 预览图 2：沉浸式 AI 剧情对话 -->
+          <figure class="preview-card" style="margin: 0;">
+            <div class="phone-frame">
+              <img
+                src="./images/preview-chat.jpg"
+                alt="第十三月沉浸式 AI 剧情对话界面"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="phone-fallback" aria-hidden="true">
+                <div class="mock-bar">
+                  <span>故事章节 · 记忆同步</span>
+                  <span class="mock-pill">语音朗读</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-panel">
+                    <div class="mock-panel-title">长上下文记忆保护</div>
+                    <div class="mock-panel-desc">自动关联前文重要约定、场景状态与角色设定的核心细节。</div>
+                  </div>
+                  <div class="mock-panel" style="background: var(--brand-tint);">
+                    <div class="mock-panel-title">多版本分支切换 &lt; 2/2 &gt;</div>
+                    <div class="mock-panel-desc">支持按偏好润色写法并随时回看历史生成版本。</div>
+                  </div>
+                  <div class="mock-rows">
+                    <div class="mock-mini">25 款声线<span>台词纯净朗读</span></div>
+                    <div class="mock-mini">四态美化<span>不破坏记忆缓存</span></div>
+                  </div>
+                </div>
+                <div class="mock-footer-bar">
+                  <span>输入剧情推进指令…</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="preview-caption">
+              <h3>沉浸式对话与多角色朗读</h3>
+              <p>舒适排印搭配多角色自然音色朗读，支持换写法多分支回看与长程记忆锚定。</p>
+            </figcaption>
+          </figure>
+
+          <!-- 预览图 3：引力与会员充值中心 -->
+          <figure class="preview-card" style="margin: 0;">
+            <div class="phone-frame">
+              <img
+                src="./images/preview-store.png"
+                alt="第十三月月饼充值与引力权益兑换界面"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="phone-fallback" aria-hidden="true">
+                <div class="mock-bar">
+                  <span>引力与会员</span>
+                  <span class="mock-pill">即时到账</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-panel">
+                    <div class="mock-panel-title">账户余额透明可查</div>
+                    <div class="mock-panel-desc">实时展示当前月饼余额、永久引力与会员有效期。</div>
+                  </div>
+                  <div class="mock-rows">
+                    <div class="mock-mini">10 月饼<span>¥1</span></div>
+                    <div class="mock-mini">60 月饼<span>¥6</span></div>
+                    <div class="mock-mini">300 月饼<span>¥30</span></div>
+                    <div class="mock-mini" style="border-color: var(--border-highlight);">680+58<span>¥68 推荐</span></div>
+                  </div>
+                </div>
+                <div class="mock-footer-bar">
+                  <span>安全支付</span>
+                  <span>自动入账</span>
+                  <span>订单明细</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="preview-caption">
+              <h3>透明清晰的额度与会员中心</h3>
+              <p>7 档月饼充值明码标价，站内自由兑换永久引力包或月下会员，消费记录清晰可查。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 3 步使用说明 -->
+        <div class="steps-wrapper">
+          <h3 class="steps-heading">简单三步，即刻开启您的故事空间</h3>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-num">01</div>
+              <h4>注册登录并确认适龄</h4>
+              <p>
+                打开第十三月客户端或网页端，完成 16 周岁及以上年龄确认后，使用电子邮箱或手机号注册登录，自动开通个人云端同步空间。
+              </p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-num">02</div>
+              <h4>选择设定或导入文稿</h4>
+              <p>
+                在玩法大厅开启自由叙事，或从私人书库、作品市集挑选心仪的世界观与剧本；也可在创作工坊上传自有文稿自动整理入库。
+              </p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-num">03</div>
+              <h4>按需充值并实时到账</h4>
+              <p>
+                前往应用内「我的 → 引力与会员」按实际算力使用需求选购「月饼」档位，完成支付后虚拟额度秒级自动到账，即刻使用。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 板块 4：收费方案与充值档位 ================= -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">收费方案与计费规则</div>
+          <h2 class="section-title">透明阶梯充值方案，按需选购无隐藏消费</h2>
+          <p class="section-subtitle">
+            第十三月采用「月饼」与「引力」清晰分层的数字虚拟额度体系。所有充值套餐均为一次性购买，支付成功后系统自动实时发放到账。
+          </p>
+        </div>
+
+        <!-- 月饼 & 引力用途双栏说明 -->
+        <div class="currency-explain">
+          <div class="currency-box">
+            <div class="currency-icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <radialGradient id="mcIconPrice" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#FFE9A8" />
+                    <stop offset="52%" stop-color="#ECAA47" />
+                    <stop offset="100%" stop-color="#B86B1F" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M12 1.8 C13.5 1.8 14.6 2.8 15.6 3.2 C16.6 3.6 18.1 3.3 19.2 4.4 C20.3 5.5 20.0 7.0 20.4 8.0 C20.8 9.0 21.8 10.1 21.8 11.6 C21.8 13.1 20.8 14.2 20.4 15.2 C20.0 16.2 20.3 17.7 19.2 18.8 C18.1 19.9 16.6 19.6 15.6 20.0 C14.6 20.4 13.5 21.4 12 21.4 C10.5 21.4 9.4 20.4 8.4 20.0 C7.4 19.6 5.9 19.9 4.8 18.8 C3.7 17.7 4.0 16.2 3.6 15.2 C3.2 14.2 2.2 13.1 2.2 11.6 C2.2 10.1 3.2 9.0 3.6 8.0 C4.0 7.0 3.7 5.5 4.8 4.4 C5.9 3.3 7.4 3.6 8.4 3.2 C9.4 2.8 10.5 1.8 12 1.8 Z"
+                  fill="url(#mcIconPrice)"
+                />
+                <circle cx="12" cy="11.6" r="6.1" stroke="#7D410D" stroke-opacity="0.45" stroke-width="0.9" />
+                <path d="M13.5 8.5 A3.3 3.3 0 1 0 13.5 14.7 A2.55 2.55 0 1 1 13.5 8.5 Z" fill="#FFF6D6" />
+              </svg>
+            </div>
+            <div>
+              <h3>
+                月饼 · 平台虚拟代币
+                <span class="rate-pill">基础 ¥1 = 10 月饼</span>
+              </h3>
+              <p>
+                通过人民币充值获得的站内通用虚拟余额，<strong>永久有效、支持多次累加</strong>。可在应用内随时兑换「直购永久引力」或开通「月下会员」服务。
+              </p>
+            </div>
+          </div>
+
+          <div class="currency-box">
+            <div class="currency-icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <radialGradient id="gravIconPrice" cx="38%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#FFF4FA" />
+                    <stop offset="52%" stop-color="#EB77A6" />
+                    <stop offset="100%" stop-color="#8B5CF6" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="12" cy="12" rx="9.4" ry="4" transform="rotate(-30 12 12)" stroke="#C6669E" stroke-width="1.3" />
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(32 12 12)" stroke="#9B72CF" stroke-width="1" stroke-opacity="0.65" />
+                <circle cx="12" cy="12" r="4.2" fill="url(#gravIconPrice)" />
+              </svg>
+            </div>
+            <div>
+              <h3>
+                引力 · 云端算力计量额度
+                <span class="rate-pill">1 月饼 = 1,000 引力</span>
+              </h3>
+              <p>
+                用于抵扣 AI 长上下文对话生成、创作工坊智能分章与多角色自然语音合成等云端算力消耗。直购引力<strong>永久有效且可叠加</strong>，按实际使用量透明扣除。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 档月饼充值套餐（与后端 billingService.ts 及客户端完全一致） -->
+        <div class="pricing-subhead">
+          <h3>月饼充值档位（7 档明码标价）</h3>
+          <span>单笔 ¥68 及以上享阶梯加赠 · 支付后系统自动即时到账</span>
+        </div>
+
+        <div class="tiers-grid">
+          <article class="tier-card">
+            <div>
+              <div class="tier-amount-row">
+                <span class="tier-amount">10 月饼</span>
+              </div>
+              <p class="tier-desc">轻度入门档位，可兑换 10,000 永久引力，适合日常短篇互动体验。</p>
+            </div>
+            <div class="tier-price-row">
+              <span class="tier-price"><small>¥</small>1</span>
+              <span class="tier-unit">共得 10 月饼</span>
+            </div>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <div class="tier-amount-row">
+                <span class="tier-amount">60 月饼</span>
+              </div>
+              <p class="tier-desc">灵活小额充值，可兑换 60,000 永久引力，满足日常对话与语音朗读需求。</p>
+            </div>
+            <div class="tier-price-row">
+              <span class="tier-price"><small>¥</small>6</span>
+              <span class="tier-unit">共得 60 月饼</span>
+            </div>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <div class="tier-amount-row">
+                <span class="tier-amount">300 月饼</span>
+              </div>
+              <p class="tier-desc">常用畅聊档位，可兑换 300,000 永久引力或开通月度月下会员服务。</p>
+            </div>
+            <div class="tier-price-row">
+              <span class="tier-price"><small>¥</small>30</span>
+              <span class="tier-unit">共得 300 月饼</span>
+            </div>
+          </article>
+
+          <article class="tier-card featured">
+            <span class="tier-badge">推荐</span>
+            <div>
+              <div class="tier-amount-row">
+                <span class="tier-amount">680 月饼</span>
+                <span class="tier-bonus">+58 赠</span>
+              </div>
+              <p class="tier-desc">立得 738 月饼（额外加赠 8.5%），性价比优选，适合稳定连载与创作。</p>
+            </div>
+            <div class="tier-price-row">
+              <span class="tier-price"><small>¥</small>68</span>
+              <span class="tier-unit">实得 738 月饼</span>
+            </div>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <div class="tier-amount-row">
+                <span class="tier-amount">1,280 月饼</span>
+                <span class="tier-bonus">+118 赠</span>
+              </div>
+              <p class="tier-desc">立得 1,398 月饼（额外加赠 9.2%），满足高频长上下文剧情推演。</p>
+            </div>
+            <div class="tier-price-row">
+              <span class="tier-price"><small>¥</small>128</span>
+              <span class="tier-unit">实得 1,398 月饼</span>
+            </div>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <div class="tier-amount-row">
+                <span class="tier-amount">3,280 月饼</span>
+                <span class="tier-bonus">+328 赠</span>
+              </div>
+              <p class="tier-desc">立得 3,608 月饼（额外加赠 10%），适合深度剧本创作与高频多角色配音。</p>
+            </div>
+            <div class="tier-price-row">
+              <span class="tier-price"><small>¥</small>328</span>
+              <span class="tier-unit">实得 3,608 月饼</span>
+            </div>
+          </article>
+
+          <article class="tier-card wide">
+            <span class="tier-badge">高额加赠</span>
+            <div>
+              <div class="tier-amount-row">
+                <span class="tier-amount">6,480 月饼</span>
+                <span class="tier-bonus">+788 赠</span>
+              </div>
+              <p class="tier-desc">立得 7,268 月饼（额外加赠 12.1%），最高阶梯赠送比例，可兑换超 726 万永久引力或长期会员服务，余额永久有效可随时按需分配。</p>
+            </div>
+            <div class="tier-price-row">
+              <span class="tier-price"><small>¥</small>648</span>
+              <span class="tier-unit">实得 7,268 月饼</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 站内月饼可兑换权益（可切换查看月下会员 / 直购永久引力） -->
+        <div class="exchange-panel">
+          <div class="exchange-header">
+            <h3>应用内「月饼」可兑换权益明细</h3>
+            <div class="segmented-tabs" role="tablist" aria-label="站内权益类别">
+              <button
+                type="button"
+                class="tab-btn active"
+                role="tab"
+                aria-selected="true"
+                data-tab="membership"
+              >
+                月下会员套餐
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                data-tab="gravity"
+              >
+                直购永久引力包
+              </button>
+            </div>
+          </div>
+
+          <div id="tab-membership" class="tab-pane active" role="tabpanel">
+            <div class="exchange-grid-3">
+              <div class="sku-card">
+                <div>
+                  <div class="sku-head">
+                    <span class="sku-title">月下会员 · 月度</span>
+                    <span class="sku-chip">30 天</span>
+                  </div>
+                  <ul class="sku-benefits" style="margin-top: 12px;">
+                    <li>• 30 天月下会员周期服务</li>
+                    <li>• 开通立得 300,000 周期引力</li>
+                    <li>• 单次购买，到期不自动续费</li>
+                  </ul>
+                </div>
+                <div class="sku-cost">消耗 280 月饼</div>
+              </div>
+
+              <div class="sku-card highlight">
+                <div>
+                  <div class="sku-head">
+                    <span class="sku-title">月下会员 · 季度</span>
+                    <span class="sku-chip">推荐 · 90 天</span>
+                  </div>
+                  <ul class="sku-benefits" style="margin-top: 12px;">
+                    <li>• 90 天月下会员周期服务</li>
+                    <li>• 开通立得 900,000 周期引力</li>
+                    <li>• 单次购买，到期不自动续费</li>
+                  </ul>
+                </div>
+                <div class="sku-cost">消耗 780 月饼</div>
+              </div>
+
+              <div class="sku-card">
+                <div>
+                  <div class="sku-head">
+                    <span class="sku-title">月下会员 · 年度</span>
+                    <span class="sku-chip">优选 · 365 天</span>
+                  </div>
+                  <ul class="sku-benefits" style="margin-top: 12px;">
+                    <li>• 365 天月下会员周期服务</li>
+                    <li>• 开通立得 3,600,000 周期引力</li>
+                    <li>• 单次购买，到期不自动续费</li>
+                  </ul>
+                </div>
+                <div class="sku-cost">消耗 2,680 月饼</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-gravity" class="tab-pane" role="tabpanel">
+            <div class="exchange-grid-4">
+              <div class="sku-card">
+                <div>
+                  <div class="sku-head">
+                    <span class="sku-title">10,000 引力</span>
+                  </div>
+                  <ul class="sku-benefits" style="margin-top: 10px;">
+                    <li>• 永久有效，支持叠加</li>
+                    <li>• 适用对话、工坊与语音</li>
+                  </ul>
+                </div>
+                <div class="sku-cost">消耗 10 月饼</div>
+              </div>
+
+              <div class="sku-card">
+                <div>
+                  <div class="sku-head">
+                    <span class="sku-title">60,000 引力</span>
+                  </div>
+                  <ul class="sku-benefits" style="margin-top: 10px;">
+                    <li>• 永久有效，支持叠加</li>
+                    <li>• 适用对话、工坊与语音</li>
+                  </ul>
+                </div>
+                <div class="sku-cost">消耗 60 月饼</div>
+              </div>
+
+              <div class="sku-card highlight">
+                <div>
+                  <div class="sku-head">
+                    <span class="sku-title">300,000 引力</span>
+                    <span class="sku-chip">常用</span>
+                  </div>
+                  <ul class="sku-benefits" style="margin-top: 10px;">
+                    <li>• 永久有效，支持叠加</li>
+                    <li>• 适用对话、工坊与语音</li>
+                  </ul>
+                </div>
+                <div class="sku-cost">消耗 300 月饼</div>
+              </div>
+
+              <div class="sku-card">
+                <div>
+                  <div class="sku-head">
+                    <span class="sku-title">680,000 引力</span>
+                  </div>
+                  <ul class="sku-benefits" style="margin-top: 10px;">
+                    <li>• 永久有效，支持叠加</li>
+                    <li>• 适用对话、工坊与语音</li>
+                  </ul>
+                </div>
+                <div class="sku-cost">消耗 680 月饼</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 条关键消费与履约保障 -->
+        <div class="rules-banner">
+          <div class="rule-item">
+            <strong>支付后自动发货</strong>
+            <p>数字化虚拟额度由系统自动核验入账，完成支付后通常数秒内同步至您的账户余额。</p>
+          </div>
+          <div class="rule-item">
+            <strong>余额可累加不过期</strong>
+            <p>充值的月饼及直购永久引力均长期有效，多次购买自动累计叠加，不会到期清零。</p>
+          </div>
+          <div class="rule-item">
+            <strong>无隐蔽自动扣费</strong>
+            <p>所有档位及会员套餐均为用户主动单次购买，不默认开通免密或到期自动续费。</p>
+          </div>
+          <div class="rule-item">
+            <strong>16+ 适龄理性消费</strong>
+            <p>本服务仅向年满 16 周岁用户提供；未满 18 周岁用户请在监护人同意与陪同下理性使用。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 板块 5：常见问题与售后联系 ================= -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">常见问题与售后保障</div>
+          <h2 class="section-title">履约说明、消费答疑与官方售后服务</h2>
+          <p class="section-subtitle">
+            关于虚拟商品发货、算力消耗规则、异常订单处理及账号数据权利，您可在此快速查阅并随时联系我们的售后客服团队。
+          </p>
+        </div>
+
+        <div class="faq-layout">
+          <!-- FAQ 手风琴 -->
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>1. 支付成功后虚拟商品如何发货？多久能到账？</span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </button>
+              <div class="faq-answer">
+                本产品提供的「月饼」属于数字化虚拟商品，无实体物流寄送。支付成功后，系统将通过支付渠道实时异步通知自动将对应额度的月饼（含阶梯加赠部分）发放至您当前登录的第十三月账号，一般 1~5 秒内到账。如遇网络波动导致页面未及时刷新，可重新进入「我的 → 引力与会员」查看，或凭订单号联系客服协助核对补发。
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>2. 「月饼」与「引力」有什么区别？消耗规则是什么？</span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </button>
+              <div class="faq-answer">
+                「月饼」是账户内的通用充值虚拟代币（基础比例 ¥1 = 10 月饼，永久有效且可累加）；「引力」是实际用于 AI 剧情对话推理、超长上下文记忆计算、创作工坊智能分章及多角色自然语音合成的云端算力单位（1 月饼 = 1,000 永久引力）。系统会根据单次调用的上下文长度与语音合成字数透明扣除引力，消耗明细可在应用内「使用统计」中随时查阅。
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>3. 虚拟额度支持退款吗？遇到重复扣款或未到账如何售后？</span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </button>
+              <div class="faq-answer">
+                依据国家关于数字化虚拟商品的相关交易惯例，月饼及引力一经充入账户并开始使用消耗，原则上不支持无理由退货退款。若发生<strong>支付成功未到账、网络异常导致重复扣款、系统故障造成计费误差，或未满 16 周岁未成年人误操作充值</strong>等情况，请发送邮件至官方售后邮箱，附上支付订单号、付款时间、注册账号及问题说明，我们核实后将在 1~3 个工作日内为您完成补发或原路退款。
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>4. 是否支持多设备使用？更换手机后余额和记录还在吗？</span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </button>
+              <div class="faq-answer">
+                支持。第十三月支持 iOS、Android 移动端及网页端，您的月饼与引力余额、私人设定书库以及云端历史会话均与注册账号绑定。更换设备或重新安装后，登录同一账号即可自动同步全部余额与云端记录。
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>5. 如何管理个人数据、举报违规内容或申请永久注销账号？</span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </button>
+              <div class="faq-answer">
+                您可以在应用内「我的 → 我的账号 / 通用设置」中随时管理个人资料或一键发起永久注销账号（注销后账号关联的个人数据将按《隐私政策》彻底清除或去标识化处理）。如您在社区发现违规内容或需人工协助处理账号、版权与隐私事宜，请直接发邮件联系客服，我们将在 24 小时内响应核查。
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧售后与客服卡片 -->
+          <aside id="contact" class="support-card" style="scroll-margin-top: 90px;">
+            <h3>官方客服与售后联系</h3>
+            <p>
+              如您对商品套餐、订单到账、计费明细、合规举报或账号服务有任何疑问，欢迎随时通过官方邮箱联系我们。
+            </p>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <div class="contact-label">客服与售后邮箱</div>
+                <div class="contact-value contact-email-line">
+                  <a href="mailto:15010913095@163.com">15010913095@163.com</a>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    id="copyEmailBtn"
+                    data-copy="15010913095@163.com"
+                  >
+                    复制邮箱
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-label">人工服务时间</div>
+                <div class="contact-value">周一至周日 09:00 – 21:00（北京时间）</div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-label">运营与开发主体</div>
+                <div class="contact-value">第十三月开发团队（个人开发者：王颀皓 · 北京市）</div>
+              </div>
+            </div>
+
+            <div class="support-tip">
+              <strong>售后提速建议：</strong>反馈充值未到账或订单异常时，请在邮件中注明您的<strong>注册账号（邮箱或手机号后四位）、支付宝交易订单号及付款时间</strong>，客服团队通常于 24 小时内回复，并在 1~3 个工作日内完成核查与处理。
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 页脚 Footer ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>第十三月 · The Thirteenth Moon</strong>
+          <span>AI 互动叙事与剧本世界观创作平台 · 面向 16 周岁及以上用户</span>
+        </div>
+
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-modal="terms">用户服务与虚拟商品条款</button>
+          <button type="button" class="footer-link-btn" data-modal="privacy">隐私保护与合规说明</button>
+          <a href="#pricing">充值套餐说明</a>
+          <a href="#contact">联系售后</a>
+        </div>
+
+        <div class="footer-copy">
+          <span>© 2026 第十三月（The Thirteenth Moon）. 保留所有权利。</span>
+          <span>内容由生成式人工智能辅助创作，仅供互动娱乐与文字创作参考。</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 页内条款与隐私阅读弹窗（无需外链跳转，零 404 风险） ================= -->
+  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modalTitle">服务说明</h3>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="关闭窗口">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. 暮樱浅色 / 玄夜深色主题切换 */
+      var root = document.documentElement;
+      var toggleBtn = document.getElementById('themeToggleBtn');
+      var themeIcon = document.getElementById('themeIcon');
+      var themeLabel = document.getElementById('themeLabel');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(mode) {
+        root.setAttribute('data-theme', mode);
+        if (mode === 'noir') {
+          themeIcon.textContent = '☀';
+          themeLabel.textContent = '暮樱模式';
+          if (themeMeta) themeMeta.setAttribute('content', '#090D18');
+        } else {
+          themeIcon.textContent = '☾';
+          themeLabel.textContent = '玄夜模式';
+          if (themeMeta) themeMeta.setAttribute('content', '#FCF8FA');
+        }
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'noir' ? 'sakura' : 'noir';
+          applyTheme(next);
+        });
+      }
+
+      /* 2. 站内月饼兑换权益 Tab 切换（月下会员 / 直购永久引力） */
+      var tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          var panes = document.querySelectorAll('.tab-pane');
+          panes.forEach(function (pane) {
+            pane.classList.toggle('active', pane.id === 'tab-' + target);
+          });
+        });
+      });
+
+      /* 3. FAQ 折叠手风琴 */
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var item = trigger.parentElement;
+          var isOpen = item.classList.contains('open');
+          item.classList.toggle('open', !isOpen);
+          trigger.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+        });
+      });
+
+      /* 4. 一键复制售后邮箱 */
+      var copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-copy') || '';
+          var done = function () {
+            var oldText = copyBtn.textContent;
+            copyBtn.textContent = '已复制';
+            setTimeout(function () {
+              copyBtn.textContent = oldText;
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done).catch(function () {
+              fallbackCopy(email, done);
+            });
+          } else {
+            fallbackCopy(email, done);
+          }
+        });
+      }
+
+      function fallbackCopy(text, onDone) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          onDone();
+        } catch (e) {
+          /* 静默降级，用户仍可直接点击 mailto 链接 */
+        }
+        document.body.removeChild(area);
+      }
+
+      /* 5. 页脚内置服务条款与隐私说明浮层 */
+      var modal = document.getElementById('legalModal');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalBody = document.getElementById('modalBody');
+      var modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      var legalDocs = {
+        terms: {
+          title: '第十三月用户服务与虚拟商品消费条款（摘要）',
+          html:
+            '<h4>一、服务主体与适龄要求</h4>' +
+            '<p>「第十三月（The Thirteenth Moon）」由个人开发者王颀皓（联系地址：北京市）独立开发与运营，是一款用于 AI 互动叙事、原创剧本与世界观创作以及同好交流的数字内容软件。本产品最低使用年龄为 16 周岁，未满 16 周岁请勿注册或消费；16 至 18 周岁用户请在监护人同意与陪同下使用。</p>' +
+            '<h4>二、虚拟额度交付与消费规则</h4>' +
+            '<p>用户通过正规支付渠道充值的「月饼」属于数字化虚拟商品，支付完成后由系统自动实时充入当前登录账号。基础兑换比例为 ¥1 = 10 月饼，¥68 及以上档位享公示阶梯加赠；月饼可在应用内按 1 月饼 = 1,000 引力的比例兑换永久引力，或用于单次开通月下会员服务。所有充值均为一次性购买，不设置默认自动续费。</p>' +
+            '<h4>三、售后与异常订单处理</h4>' +
+            '<p>数字化虚拟商品一经充入并开始消耗，原则上不支持无理由退换。如遇支付成功未到账、重复扣款、系统故障误扣或未成年人误充等情形，请携带交易订单号与注册账号联系客服邮箱 15010913095@163.com，我们将在 1~3 个工作日内核实并完成补发或原路退款。</p>' +
+            '<h4>四、生成式人工智能与内容合规</h4>' +
+            '<p>应用内角色回复与剧情续写由人工智能模型自动生成，不代表真人立场，亦不构成医疗、法律或投资等专业建议。严禁利用本产品生成或传播违法违规、侵权、低俗色情或侵害他人权益的内容。</p>'
+        },
+        privacy: {
+          title: '第十三月隐私保护与数据权利说明（摘要）',
+          html:
+            '<h4>一、个人信息收集最小化原则</h4>' +
+            '<p>为提供账号注册、云端同步与虚拟额度充值履约服务，我们仅收集您主动提供的注册邮箱或手机号、必要的会话与设定数据以及支付订单核验记录。账号密码采用加盐哈希存储，不保存明文密码；私人对话与私有设定仅按您的指令提供互动生成与云端同步，绝不出售用户个人数据。</p>' +
+            '<h4>二、静态官网访问说明</h4>' +
+            '<p>本产品介绍页面为纯静态展示网页，不收集您的账号、密码、支付卡号或聊天记录，亦无须登录即可完整浏览全部产品与资费信息。</p>' +
+            '<h4>三、账号查阅、删除与永久注销</h4>' +
+            '<p>您在第十三月应用内「我的 → 我的账号 / 通用设置」中可直接发起永久注销账号，系统将在确认后彻底清除您的个人关联数据并释放原注册邮箱或手机号。如需人工协助行使个人信息查阅、更正或删除权利，请致信 15010913095@163.com，我们将在法定期限内及时办理。</p>'
+        }
+      };
+
+      function openModal(type) {
+        var doc = legalDocs[type];
+        if (!doc) return;
+        modalTitle.textContent = doc.title;
+        modalBody.innerHTML = doc.html;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-modal'));
+        });
+      });
+
+      if (modalCloseBtn) {
+        modalCloseBtn.addEventListener('click', closeModal);
+      }
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
